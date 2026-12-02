@@ -90,11 +90,48 @@ void cargarCanciones()
 // Mostrar todas las canciones
 void verCanciones()
 {
+    // Ordenar alfabeticamente
+    Cancion temporal;
+
+    for (int i=0; i<total -1; i++)
+        {
+            for (int j=0; j<total-1-i; j++)
+                {
+                    if (strcmp(lista[j].nombre, lista[j+1].nombre)>0)
+                    {
+                        temporal = lista[j];
+                        lista[j] = lista[j+1];
+                        lista[j+1] = temporal;
+                    }
+                }
+        }
+    
     for(int i = 0;i<total;i++)
+        {
         printf("%d.- %s - %s [%s]\n",i+1,lista[i].nombre, lista[i].artista,lista[i].archivo);
+        }
 }
 
 void agregar()
 {
-    
+    if (total >= MAX)
+    {
+        printf("La biblioteca esta llena.\n");
+        return;
+    }
+
+    printf("Nombre de la cancion: ");
+    fgets(lista[total].nombre, sizeof(lista[total].nombre), stdin);
+    limpiarEnter(lista[total].nombre, sizeof(lista[total].nombre));
+
+    printf("Artista: ");
+    fgets(lista[total].artista, sizeof(lista[total].artista), stdin);
+    limpiarEnter(lista[total].artista, sizeof(lista[total].artista));
+
+    printf("nombre del archivo MP3: ");
+    fgets(lista[total].archivo, sizeof(lista[total].archivo), stdin);
+    limpiarEnter(lista[total].archivo, sizeof(lista[total].archivo));
+
+    total++;
+    printf("Cancion agregada.\n");
 }
