@@ -115,25 +115,11 @@ void cargarCanciones()
 // Mostrar todas las canciones
 void verCanciones()
 {
-    // Ordenar alfabeticamente
-    Cancion temporal;
-
-    for (int i=0; i<total -1; i++)
-        {
-            for (int j=0; j<total-1-i; j++)
-                {
-                    if (comparar(lista[j].nombre, lista[j+1].nombre)>0)
-                    {
-                        temporal = lista[j];
-                        lista[j] = lista[j+1];
-                        lista[j+1] = temporal;
-                    }
-                }
-        }
-    printf("\n------ Tus canciones ------");
     for(int i = 0;i<total;i++)
         {
+        {
         printf("%d.- %s - %s [%s]\n",i+1,lista[i].nombre, lista[i].artista,lista[i].archivo);
+        }
         }
 }
 
