@@ -23,6 +23,31 @@ void limpiarEnter(char nombre[], int longitud)
             nombre[i]= 0;
 }
 
+char tominuscula(char c)
+{
+    if (c >= 'A' && c <= 'Z') {
+        return c + ('a' - 'A'); //diferencia entre mayusculas y minusculas
+    }
+    return c;
+}
+
+int comparar(char a[], char b[])
+{
+    int i = 0;
+
+    while (a[i] != '\0' && b[i] != '\0') {
+        char ca = tominuscula(a[i]);
+        char cb = tominuscula(b[i]);
+
+        if (ca != cb) {
+            return ca - cb;
+        }
+        i++;
+    }
+
+    return tominuscula(a[i]) - tominuscula(b[i]);
+}
+
 void cargarCanciones()
 {
     strcpy(lista[0].nombre, "Can Can");
@@ -85,16 +110,76 @@ void cargarCanciones()
     strcpy(lista[14].artista, "Junior H");
     strcpy(lista[14].archivo, "A-TU-NOMBRE.mp3");
     
-    total = 14;
+    total = 15;
 }
 // Mostrar todas las canciones
 void verCanciones()
 {
+    // Ordenar alfabeticamente
+    Cancion temporal;
+
+    for (int i=0; i<total -1; i++)
+        {
+            for (int j=0; j<total-1-i; j++)
+                {
+                    if (comparar(lista[j].nombre, lista[j+1].nombre)>0)
+                    {
+                        temporal = lista[j];
+                        lista[j] = lista[j+1];
+                        lista[j+1] = temporal;
+                    }
+                }
+        }
+    printf("\n------ Tus canciones ------");
     for(int i = 0;i<total;i++)
+        {
         printf("%d.- %s - %s [%s]\n",i+1,lista[i].nombre, lista[i].artista,lista[i].archivo);
+        }
 }
 
 void agregar()
 {
-    
+    if (total >= MAX)
+    {
+        printf("La biblioteca esta llena.\n");
+        return;
+    }
+
+    printf("Nombre de la cancion: ");
+    fgets(lista[total].nombre, sizeof(lista[total].nombre), stdin);
+    limpiarEnter(lista[total].nombre, sizeof(lista[total].nombre));
+
+    printf("Artista: ");
+    fgets(lista[total].artista, sizeof(lista[total].artista), stdin);
+    limpiarEnter(lista[total].artista, sizeof(lista[total].artista));
+
+    printf("nombre del archivo MP3: ");
+    fgets(lista[total].archivo, sizeof(lista[total].archivo), stdin);
+    limpiarEnter(lista[total].archivo, sizeof(lista[total].archivo));
+
+    total++;
+    printf("Cancion agregada.\n");
+}
+
+void buscar(void)
+{
+    char busqueda[50];
+    int encontrada =0;
+
+    printf("Nombre de la canción buscada: ");
+    fgets(busqueda,sizeof(busqueda),stdin);
+    limpiarEnter(busqueda,sizeof(busqueda));
+
+    for (int i = 0; i < total; i++)
+    {
+        if (comparar(lista[i].nombre, busqueda) == 0)
+        {
+            printf("Encontrada (#%d): %s - %s [%s]\n",i + 1, lista[i].nombre, lista[i].artista, lista[i].archivo);
+            encontrada = 1;
+        }
+    }
+
+    if (encontrada == 0) {
+        printf("No se encontro la cancion.\n");
+    }
 }
