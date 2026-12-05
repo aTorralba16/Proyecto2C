@@ -113,14 +113,24 @@ void cargarCanciones()
     total = 15;
 }
 // Mostrar todas las canciones
-void verCanciones()
+void verCanciones(void)
 {
-    for(int i = 0;i<total;i++)
-        {
-        {
-        printf("%d.- %s - %s [%s]\n",i+1,lista[i].nombre, lista[i].artista,lista[i].archivo);
+    Cancion temporal;
+
+    for (int i = 0; i < total - 1; i++) {
+        for (int j = 0; j < total - 1 - i; j++) {
+            if (comparar(lista[j].nombre, lista[j + 1].nombre) > 0) {
+                temporal = lista[j];
+                lista[j] = lista[j + 1];
+                lista[j + 1] = temporal;
+            }
         }
-        }
+    }
+
+    printf("\n--- BIBLIOTECA (%d/%d) ---\n", total, MAX);
+    for (int i = 0; i < total; i++) {
+        printf("%d.- %s - %s [%s]\n", i + 1, lista[i].nombre, lista[i].artista, lista[i].archivo);
+    }
 }
 
 void agregar()
