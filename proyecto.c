@@ -216,7 +216,7 @@ void buscarArtista(void)
 {
 char busqueda[50];
 int coincidencias[MAX];
-int cantidad 0=;
+int cantidad =0;
 
 printf("Escribe el nombre del artista: ");
     fgets(busqueda, sizeof(busqueda),stdin);
@@ -247,7 +247,7 @@ if (cantidad==0)
 
     printf("Cancion elegida: %s - %s\n", lista[elegido].nombre, lista[elegido].artista);
 
-    char comando[150]
+    char comando[150];
      snprintf(comando, sizeof(comando),"start \"\" \"%s\"", lista[elegido].archivo);
         system(comando);
     
