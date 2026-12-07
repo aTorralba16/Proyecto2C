@@ -48,6 +48,28 @@ int comparar(char a[], char b[])
     return tominuscula(a[i]) - tominuscula(b[i]);
 }
 
+int contiene(char texto[], char busqueda[])
+{
+    for(int i=0; texto[i] != '\0'; i++)
+{
+    int j = 0;
+
+    while (texto[i+j] != '\0' &&
+busqueda[j] != '\0' &&
+tominuscula(texto[i+j]) == tominuscula(busqueda[j]))
+
+{
+j++;
+}
+
+if (busqueda[j] == '\0' && j>0)
+{
+return 1;
+}
+}
+return 0;
+}
+
 void cargarCanciones()
 {
     strcpy(lista[0].nombre, "Can Can");
@@ -78,7 +100,7 @@ void cargarCanciones()
     strcpy(lista[6].artista, "Eslabon Armado; ERRE");
     strcpy(lista[6].archivo, "OJITOS-PERSAS.mp3");
 
-    strcpy(lista[7].nombre, "Telefonía");
+    strcpy(lista[7].nombre, "Telefonia");
     strcpy(lista[7].artista, "Jorge Drexler");
     strcpy(lista[7].archivo, "Telefonía.mp3");
 
@@ -160,22 +182,131 @@ void agregar()
 void buscar(void)
 {
     char busqueda[50];
-    int encontrada =0;
+   
 
     printf("Nombre de la canción buscada: ");
     fgets(busqueda,sizeof(busqueda),stdin);
     limpiarEnter(busqueda,sizeof(busqueda));
 
-    for (int i = 0; i < total; i++)
+    if (busqueda[0] == '\0')
     {
-        if (comparar(lista[i].nombre, busqueda) == 0)
-        {
-            printf("Encontrada (#%d): %s - %s [%s]\n",i + 1, lista[i].nombre, lista[i].artista, lista[i].archivo);
-            encontrada = 1;
-        }
+    printf("La busqueda no puede estar vacia.\n");
+        return;
     }
 
-    if (encontrada == 0) {
-        printf("No se encontro la cancion.\n");
+    for (int i = 0; i < total; i++)
+    {
+        if (contiene(lista[i].nombre, busqueda))
+        {
+            printf("Encontrada: %s - %s\n",lista[i].nombre,lista[i].artista);
+
+            char comando[150];
+
+      snprintf(comando, sizeof(comando),
+         "start \"\" \"%s\"", lista[i].archivo);
+                
+                system(comando);
+            return;
+        }
     }
+printf("No se encontro la cancion.\n");
+}
+
+void buscarArtista(void)
+{
+char busqueda[50];
+int coincidencias[MAX];
+int cantidad 0=;
+
+printf("Escribe el nombre del artista: ");
+    fgets(busqueda, sizeof(busqueda),stdin);
+    limpiarEnter(busqueda, sizeof(busqueda));
+
+    if(busqueda[0] == '\0')
+    {
+        printf("La busqueda no pued estar vacia.\n");
+        return;
+    }
+
+    for (int i=0; i< total;i++)
+        {
+            if (contiene(lista[i].artista, busqueda))
+            {
+                coincidencias[cantidad] = i;
+                cantidad++;       
+            }
+}
+
+if (cantidad==0)
+{
+    printf("Nose encontraron canciones de ese artista\n");
+    return;
+}
+
+    int elegido = coincidencias[rand() % cantidad];
+
+    printf("Cancion elegida: %s - %s\n", lista[elegido].nombre, lista[elegido].artista);
+
+    char comando[150]
+     snprintf(comando, sizeof(comando),"start \"\" \"%s\"", lista[elegido].archivo);
+        system(comando);
+    
+}
+
+
+int main(void)
+{
+    char entrada[20];
+    int opcion;
+
+    cargarCanciones();
+
+    srand((unsigned)time(NULL));
+
+    do
+    {
+        printf("\n--- BIBLIOTECA DE MUSICA ---\n");
+        printf("1. Mostrar canciones\n");
+        printf("2. Agregar canción\n");
+        printf("3. Buscar por título\n");
+        printf("4. Buscar por artista\n");
+        printf("0. Salir\n");
+        printf("Elige una opción: ");
+
+        if (fgets(entrada, sizeof(entrada), stdin) == NULL)
+        {
+            break;
+        }
+
+        opcion = atoi(entrada);
+
+        switch (opcion)
+        {
+            case 1:
+                verCanciones();
+                break;
+
+            case 2:
+                agregar();
+                break;
+
+            case 3:
+                buscar();
+                break;
+
+            case 4:
+                buscarArtista();
+                break;
+
+            case 0:
+                printf("Hasta luego.\n");
+                break;
+
+            default:
+                printf("Opción no válida.\n");
+        }
+
+    } while (opcion != 0);
+
+    return 0;
 }
