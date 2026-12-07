@@ -179,6 +179,21 @@ void agregar()
     printf("Cancion agregada.\n");
 }
 
+void reproducirCancion(char archivo[])
+{
+    char comando[200];
+
+#ifdef _WIN32
+    snprintf(comando, sizeof(comando),
+             "start \"\" \"Canciones\\%s\"", archivo);
+#else
+    snprintf(comando, sizeof(comando),
+             "open \"Canciones/%s\"", archivo);
+#endif
+
+    system(comando);
+}
+
 void buscar(void)
 {
     char busqueda[50];
@@ -202,8 +217,7 @@ void buscar(void)
 
             char comando[150];
 
-      snprintf(comando, sizeof(comando),
-         "start \"\" \"%s\"", lista[i].archivo);
+     reproducirCancion(lista[i].archivo);
                 
                 system(comando);
             return;
@@ -248,8 +262,9 @@ if (cantidad==0)
     printf("Cancion elegida: %s - %s\n", lista[elegido].nombre, lista[elegido].artista);
 
     char comando[150];
-     snprintf(comando, sizeof(comando),"start \"\" \"%s\"", lista[elegido].archivo);
-        system(comando);
+   reproducirCancion(lista[elegido].archivo);
+    
+system(comando);
     
 }
 
