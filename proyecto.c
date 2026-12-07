@@ -100,7 +100,7 @@ void cargarCanciones()
     strcpy(lista[6].artista, "Eslabon Armado; ERRE");
     strcpy(lista[6].archivo, "OJITOS-PERSAS.mp3");
 
-    strcpy(lista[7].nombre, "Telefonia");
+    strcpy(lista[7].nombre, "Telefonía");
     strcpy(lista[7].artista, "Jorge Drexler");
     strcpy(lista[7].archivo, "Telefonía.mp3");
 
